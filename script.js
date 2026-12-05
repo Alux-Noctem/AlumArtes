@@ -268,6 +268,12 @@
           const tipo = card.getAttribute("data-tipo");
           const show = filter === "todos" || tipo === filter;
           card.classList.toggle("is-hidden", !show);
+          if (show) {
+            card.classList.remove("catalog-enter");
+            // reflow to restart enter animation
+            void card.offsetWidth;
+            card.classList.add("catalog-enter");
+          }
         });
       });
     });
@@ -287,6 +293,10 @@
       .join("");
   }
 
+  function easeInOutCubic(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
   function setupReveal() {
     const items = document.querySelectorAll(".reveal");
     if (!items.length) return;
@@ -296,6 +306,18 @@
       return;
     }
 
+    // Stagger siblings inside grids/rails
+    document.querySelectorAll(".services-bento, .lines-grid, .materials__strip, .stats-strip, .process-rail, .quotes-rail, .projects-masonry, .catalogo-grid, .faq-list").forEach((group) => {
+      [...group.children].forEach((child, i) => {
+        if (!child.classList.contains("reveal") && !child.querySelector?.(".reveal")) {
+          child.style.setProperty("--reveal-delay", `${Math.min(i * 70, 420)}ms`);
+        }
+        if (child.classList.contains("reveal")) {
+          child.style.setProperty("--reveal-delay", `${Math.min(i * 80, 480)}ms`);
+        }
+      });
+    });
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -304,7 +326,7 @@
           observer.unobserve(entry.target);
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -5% 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -4% 0px" }
     );
 
     items.forEach((el) => observer.observe(el));
@@ -312,7 +334,7 @@
 
   function setupPointerLight() {
     const panels = document.querySelectorAll(
-      ".catalogo-card, .contact-panel, .quote-card, .stat-card, .process-step"
+      ".catalogo-card, .contact-panel, .quote-card, .stat-card, .process-step, .section__head--panel"
     );
     panels.forEach((panel) => {
       panel.addEventListener("pointermove", (event) => {
@@ -323,6 +345,71 @@
         panel.style.setProperty("--my", `${y}%`);
       });
     });
+  }
+
+  function setupFlowDecor() {
+    document.querySelectorAll(".mat-panel").forEach((el, i) => {
+      el.classList.add(i % 2 === 0 ? "flow-float" : "flow-float--alt");
+      el.classList.add("shine-sweep");
+    });
+    document.querySelectorAll(".stat-card").forEach((el, i) => {
+      el.classList.add(i % 2 === 0 ? "flow-float--slow" : "flow-float");
+    });
+    document.querySelectorAll(".line-card, .bento, .project-card").forEach((el) => {
+      el.classList.add("shine-sweep");
+    });
+  }
+
+  function setupScrollFlow() {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) return;
+
+    const heroContent = document.querySelector(".hero__content");
+    const floatWa = document.querySelector(".float-wa");
+    let ticking = false;
+    let currentY = window.scrollY;
+    let targetY = window.scrollY;
+
+    const tick = () => {
+      currentY += (targetY - currentY) * 0.12;
+      const y = currentY;
+
+      if (heroContent) {
+        const hero = heroContent.closest(".hero");
+        const heroH = hero ? hero.offsetHeight : window.innerHeight;
+        const p = Math.min(Math.max(y / heroH, 0), 1);
+        heroContent.style.transform = `translate3d(0, ${p * 48}px, 0) scale(${1 - p * 0.04})`;
+        heroContent.style.opacity = String(1 - p * 0.55);
+      }
+
+      if (floatWa) {
+        const bob = Math.sin(y * 0.01) * 4;
+        floatWa.style.translate = `0 ${bob}px`;
+      }
+
+      document.querySelectorAll(".section").forEach((section) => {
+        const rect = section.getBoundingClientRect();
+        const mid = rect.top + rect.height * 0.35;
+        const offset = (mid - window.innerHeight * 0.5) * -0.04;
+        section.style.setProperty("--section-shift", `${offset.toFixed(2)}px`);
+      });
+
+      if (Math.abs(targetY - currentY) > 0.3) {
+        requestAnimationFrame(tick);
+      } else {
+        ticking = false;
+      }
+    };
+
+    const onScroll = () => {
+      targetY = window.scrollY;
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(tick);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
   }
 
   function setupBgContinuum() {
@@ -341,17 +428,19 @@
     });
 
     let ticking = false;
+    let smoothed = 0;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const update = () => {
-      ticking = false;
       const max = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
       const progress = Math.min(Math.max(window.scrollY / max, 0), 1);
+      smoothed += (progress - smoothed) * (reduceMotion ? 1 : 0.08);
+
       const segments = Math.max(layers.length - 1, 1);
-      const raw = progress * segments;
+      const raw = smoothed * segments;
       const from = Math.floor(raw);
       const to = Math.min(from + 1, layers.length - 1);
-      const t = raw - from;
+      const t = easeInOutCubic(raw - from);
 
       layers.forEach((layer, i) => {
         let opacity = 0;
@@ -366,11 +455,17 @@
         }
 
         layer.style.opacity = String(opacity);
-        const driftY = (i - raw) * 1.6;
-        const scale = 1.04 + Math.abs(i - raw) * 0.012;
+        const driftY = (i - raw) * 2.2;
+        const scale = 1.05 + Math.abs(i - raw) * 0.02;
         layer.style.transform = `scale(${scale}) translate3d(0, ${driftY}%, 0)`;
-        layer.classList.toggle("is-active", opacity > 0.45);
+        layer.classList.toggle("is-active", opacity > 0.4);
       });
+
+      if (Math.abs(progress - smoothed) > 0.001) {
+        requestAnimationFrame(update);
+      } else {
+        ticking = false;
+      }
     };
 
     const onScroll = () => {
@@ -384,6 +479,19 @@
     update();
   }
 
+  function setupSmoothAnchors() {
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const id = link.getAttribute("href");
+        if (!id || id === "#") return;
+        const target = document.querySelector(id);
+        if (!target) return;
+        event.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     renderGaleria();
     renderCatalogo();
@@ -391,6 +499,9 @@
     renderRedes();
     setupReveal();
     setupPointerLight();
+    setupFlowDecor();
     setupBgContinuum();
+    setupScrollFlow();
+    setupSmoothAnchors();
   });
 })();
