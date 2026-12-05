@@ -3,58 +3,376 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AlumArtes — esquadrias de alumínio, vidros, ripados, persianas e guarda-corpos. Ambientes modernos e funcionais sob medida.">
   <title>AlumArtes | Esquadrias & Vidros</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script defer src="script.js"></script>
 </head>
 <body>
-  <header>
-    <nav class="navbar">
-      <img src="assets/logo.png" alt="Logo AlumArtes" class="logo">
-      <ul class="menu">
-        <li class="active"><a href="index.html">Início</a></li>
-        <li><a href="servicos.html">Serviços</a></li>
-        <li><a href="sobre.html">Sobre</a></li>
-        <li><a href="galeria.html">Galeria</a></li>
-        <li><a href="contato.html">Contate-nos</a></li>
-      </ul>
-      <div class="telefone-destaque">
-        <a href="tel:+5538998803704" class="tel-btn">(38) 9 9880 3704</a>
-      </div>
-    </nav>
-  </header>
-  <main style="background:none;box-shadow:none;padding:0;max-width:none;">
-    <section class="banner-principal">
-      <img src="assets/banner.png" alt="Equipe AlumArtes" class="banner-img">
-      <div class="banner-conteudo">
-        <h1 class="banner-titulo">AlumArtes</h1>
-        <h2 class="banner-subtitulo">Esquadrias & Vidros</h2>
-        <a href="catalogo.html" class="button banner-btn">CONHEÇA NOSSOS PRODUTOS</a>
+  <div class="bg-continuum" aria-hidden="true" data-bg-continuum>
+    <div class="bg-continuum__layer is-active" data-bg-src="assets/new/brand-hero-glass.jpg"></div>
+    <div class="bg-continuum__layer" data-bg-src="assets/new/hero-02.jpg"></div>
+    <div class="bg-continuum__layer" data-bg-src="assets/new/brand-correr.jpg"></div>
+    <div class="bg-continuum__layer" data-bg-src="assets/new/hero-04.jpg"></div>
+    <div class="bg-continuum__layer" data-bg-src="assets/new/hero-05.jpg"></div>
+    <div class="bg-continuum__layer" data-bg-src="assets/new/hero-03.jpg"></div>
+    <div class="bg-continuum__bridge"></div>
+    <div class="bg-continuum__veil"></div>
+    <div class="bg-continuum__shine"></div>
+  </div>
+
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient__glow ambient__glow--a"></div>
+    <div class="ambient__glow ambient__glow--b"></div>
+    <div class="ambient__grain"></div>
+  </div>
+
+  <a class="float-wa" href="https://wa.me/5595988999998?text=Ol%C3%A1%2C%20quero%20solicitar%20um%20or%C3%A7amento%20AlumArtes" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <img src="assets/whatsapp.svg" alt="" width="26" height="26">
+  </a>
+
+  <main id="topo">
+    <section class="hero">
+      <div class="hero__content reveal">
+        <img src="assets/logo.png" alt="AlumArtes Esquadrias &amp; Vidros" class="hero-logo">
+        <p class="hero-tagline">Alumínios &amp; Vidros</p>
+        <h1>Ambientes modernos e funcionais</h1>
+        <p class="hero__lead">Projeto, fabricação e instalação de esquadrias com acabamento de alto padrão — para residências e comércios que valorizam luz, resistência e design.</p>
+        <div class="hero__actions">
+          <a href="https://wa.me/5595988999998?text=Ol%C3%A1%2C%20quero%20solicitar%20um%20or%C3%A7amento%20AlumArtes" class="btn btn--solid" target="_blank" rel="noopener">Solicitar orçamento</a>
+          <a href="catalogo.html" class="btn btn--glass">Ver catálogo</a>
+        </div>
+        <nav class="hero-nav" aria-label="Seções">
+          <a href="#linhas">Linhas</a>
+          <a href="#diferenciais">Diferenciais</a>
+          <a href="#processo">Processo</a>
+          <a href="#projetos">Projetos</a>
+          <a href="#contato">Contato</a>
+        </nav>
       </div>
     </section>
-    <section class="servicos-home">
-      <h2>Nossos Serviços de Esquadrias & Vidros</h2>
-        <p class="servicos-desc">Especializados na venda e montagem de esquadrias de alumínio<br>e vidro em projetos residenciais e comerciais</p>
-      <div class="servicos-cards">
-        <div class="servico-card">
-          <div class="servico-icone">
-            <img src="assets/icone-esquadria.svg" alt="Ícone Esquadria" width="80" height="80">
-          </div>
-          <h3>Esquadrias de Alumínio</h3>
-          <p>Oferecemos esquadrias de alumínio de alta qualidade para assegurar durabilidade e estética,</p>
+
+    <section class="section section--stats" id="diferenciais">
+      <div class="container stats-strip reveal">
+        <article class="stat-card glass-surface">
+          <strong>+10</strong>
+          <span>anos de experiência em esquadrias</span>
+        </article>
+        <article class="stat-card glass-surface">
+          <strong>360°</strong>
+          <span>do projeto à instalação final</span>
+        </article>
+        <article class="stat-card glass-surface">
+          <strong>5</strong>
+          <span>linhas principais de produtos</span>
+        </article>
+        <article class="stat-card glass-surface">
+          <strong>24h</strong>
+          <span>retorno médio em orçamentos</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="linhas">
+      <div class="container">
+        <header class="section__head reveal glass-surface section__head--panel">
+          <p class="eyebrow">Linhas AlumArtes</p>
+          <h2>O mesmo padrão do Instagram, no seu projeto</h2>
+          <p class="section__lead">Persianas, guarda-corpo, portas, janelas e ripados — cada linha pensada para performance e estética.</p>
+        </header>
+        <div class="lines-grid reveal">
+          <a class="line-card" href="catalogo.html">
+            <img src="assets/new/chip-persiana.jpg" alt="Persianas em alumínio" loading="lazy">
+            <div class="line-card__body">
+              <h3>Persianas</h3>
+              <p>Controle de luz e privacidade com linhas limpas.</p>
+            </div>
+          </a>
+          <a class="line-card" href="catalogo.html">
+            <img src="assets/new/brand-guarda-corpo.jpg" alt="Guarda-corpo de vidro" loading="lazy">
+            <div class="line-card__body">
+              <h3>Guarda-corpo</h3>
+              <p>Segurança transparente para sacadas e mezaninos.</p>
+            </div>
+          </a>
+          <a class="line-card" href="catalogo.html">
+            <img src="assets/new/brand-pivot-door.jpg" alt="Portas de alumínio" loading="lazy">
+            <div class="line-card__body">
+              <h3>Portas</h3>
+              <p>Pivotantes, de correr e de abrir sob medida.</p>
+            </div>
+          </a>
+          <a class="line-card" href="catalogo.html">
+            <img src="assets/new/produto-janela.jpg" alt="Janelas de alumínio" loading="lazy">
+            <div class="line-card__body">
+              <h3>Janelas</h3>
+              <p>Maxim-ar, correr e sistemas mistos de ventilação.</p>
+            </div>
+          </a>
+          <a class="line-card line-card--wide" href="catalogo.html">
+            <img src="assets/new/brand-ripado.jpg" alt="Ripados em alumínio" loading="lazy">
+            <div class="line-card__body">
+              <h3>Ripados</h3>
+              <p>Textura arquitetônica para fachadas e interiores — o toque contemporâneo que eleva o ambiente.</p>
+            </div>
+          </a>
         </div>
-        <div class="servico-card">
-          <div class="servico-icone">
-            <img src="assets/icone-vidro.svg" alt="Ícone Vidro" width="80" height="80">
+      </div>
+    </section>
+
+    <section class="section" id="materiais">
+      <div class="container">
+        <header class="section__head reveal glass-surface section__head--panel">
+          <p class="eyebrow">Materiais</p>
+          <h2>Vidro, espelho e alumínio em harmonia</h2>
+          <p class="section__lead">Superfícies que dialogam com a luz — transparência, reflexo e estrutura.</p>
+        </header>
+        <div class="materials__strip reveal">
+          <article class="mat-panel mat-panel--glass">
+            <span class="mat-panel__label">Vidro</span>
+            <p>Temperado e laminado com profundidade óptica e segurança estrutural.</p>
+          </article>
+          <article class="mat-panel mat-panel--mirror">
+            <span class="mat-panel__label">Espelho</span>
+            <p>Acabamento especular contínuo para ampliar e iluminar ambientes.</p>
+          </article>
+          <article class="mat-panel mat-panel--mdf">
+            <span class="mat-panel__label">Alumínio &amp; Ripado</span>
+            <p>Perfis precisos e texturas quentes que definem a identidade da obra.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="servicos">
+      <div class="container">
+        <header class="section__head reveal glass-surface section__head--panel">
+          <p class="eyebrow">Serviços</p>
+          <h2>Resistência, design e conforto em um só sistema</h2>
+          <p class="section__lead">Soluções completas para quem busca baixo manutenção, isolamento e estética moderna.</p>
+        </header>
+        <div class="services-bento">
+          <article class="bento bento--lg reveal" style="--bento-img:url('assets/new/brand-correr.jpg')">
+            <div class="bento__content">
+              <h3>Esquadrias de alumínio</h3>
+              <p>Sistemas de alto desempenho com perfil reforçado, vedação e ferragens premium.</p>
+            </div>
+          </article>
+          <article class="bento reveal" style="--bento-img:url('assets/new/hero-03.jpg')">
+            <div class="bento__content">
+              <h3>Vidros &amp; fechamentos</h3>
+              <p>Sacadas, fachadas e box com instalação precisa.</p>
+            </div>
+          </article>
+          <article class="bento reveal" style="--bento-img:url('assets/new/brand-guarda-corpo.jpg')">
+            <div class="bento__content">
+              <h3>Guarda-corpos</h3>
+              <p>Linha limpa, segurança e transparência.</p>
+            </div>
+          </article>
+          <article class="bento reveal" style="--bento-img:url('assets/new/brand-ripado.jpg')">
+            <div class="bento__content">
+              <h3>Persianas &amp; ripados</h3>
+              <p>Luz, privacidade e textura arquitetônica.</p>
+            </div>
+          </article>
+          <article class="bento bento--accent reveal">
+            <div class="bento__content">
+              <h3>Manutenção &amp; ajustes</h3>
+              <p>Roldanas, vedação, regulagens e reparos para prolongar a vida útil do sistema.</p>
+              <a href="#contato" class="text-link">Agendar visita →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="processo">
+      <div class="container">
+        <header class="section__head reveal glass-surface section__head--panel">
+          <p class="eyebrow">Processo</p>
+          <h2>Do briefing à entrega com clareza</h2>
+          <p class="section__lead">Um fluxo simples para você acompanhar cada etapa sem surpresa.</p>
+        </header>
+        <ol class="process-rail reveal">
+          <li class="process-step glass-surface">
+            <span class="process-step__num">01</span>
+            <h3>Briefing &amp; visita</h3>
+            <p>Entendemos o espaço, o estilo e as necessidades técnicas da obra.</p>
+          </li>
+          <li class="process-step glass-surface">
+            <span class="process-step__num">02</span>
+            <h3>Projeto sob medida</h3>
+            <p>Definimos perfis, vidros, aberturas e acabamentos com precisão.</p>
+          </li>
+          <li class="process-step glass-surface">
+            <span class="process-step__num">03</span>
+            <h3>Fabricação</h3>
+            <p>Produção com controle de qualidade e prazos alinhados à obra.</p>
+          </li>
+          <li class="process-step glass-surface">
+            <span class="process-step__num">04</span>
+            <h3>Instalação</h3>
+            <p>Montagem cuidadosa, limpeza e entrega com orientação de uso.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--split" id="sobre">
+      <div class="container split">
+        <div class="split__text reveal glass-surface section__head--panel">
+          <p class="eyebrow">Sobre a AlumArtes</p>
+          <h2>Especialistas em alumínio e vidro</h2>
+          <p>Somos referência regional em esquadrias de alumínio e instalação de vidros. Unimos atendimento próximo à execução técnica exigente — para obras residenciais e comerciais que pedem acabamento impecável.</p>
+          <ul class="check-list">
+            <li>Resistência e baixa manutenção</li>
+            <li>Conforto térmico e acústico</li>
+            <li>Design moderno alinhado à arquitetura</li>
+            <li>Equipe própria de montagem</li>
+          </ul>
+          <div class="split__cta">
+            <a href="https://www.instagram.com/alumartes_/" class="btn btn--glass-dark" target="_blank" rel="noopener">Ver Instagram</a>
+            <a href="#contato" class="btn btn--solid">Falar com a equipe</a>
           </div>
-          <h3>Montagem de Vidros</h3>
-          <p>Montamos vidros em diversos tipos de esquadrias, garantindo um acabamento perfeito.</p>
+        </div>
+        <div class="split__media reveal">
+          <div class="media-frame media-frame--reflect">
+            <img src="assets/new/sobre-obra.jpg" alt="Obra com instalação de esquadrias" loading="lazy">
+          </div>
+          <div class="media-frame media-frame--offset media-frame--mdf">
+            <img src="assets/new/sobre-equipe.jpg" alt="Detalhe de projeto arquitetônico" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projetos">
+      <div class="container">
+        <header class="section__head reveal glass-surface section__head--panel">
+          <p class="eyebrow">Projetos</p>
+          <h2>Ambientes transformados pela luz</h2>
+          <p class="section__lead">Seleção inspirada no feed da AlumArtes — residencial, comercial e natureza.</p>
+        </header>
+        <div class="projects-masonry" id="galeria-projetos"></div>
+      </div>
+    </section>
+
+    <section class="section" id="depoimentos">
+      <div class="container">
+        <header class="section__head reveal glass-surface section__head--panel">
+          <p class="eyebrow">Clientes</p>
+          <h2>Quem já projetou com a gente</h2>
+        </header>
+        <div class="quotes-rail reveal">
+          <blockquote class="quote-card glass-surface">
+            <p>“O fechamento da sacada ficou impecável. Acabamento limpo e prazo cumprido.”</p>
+            <footer>— Marina R., residencial</footer>
+          </blockquote>
+          <blockquote class="quote-card glass-surface">
+            <p>“Trouxeram opções de ripado e porta pivotante que elevarem o visual da fachada.”</p>
+            <footer>— Escritório Nortus Arquitetura</footer>
+          </blockquote>
+          <blockquote class="quote-card glass-surface">
+            <p>“Atendimento direto no WhatsApp e instalação cuidadosa. Recomendo.”</p>
+            <footer>— Carlos M., comercial</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container faq-wrap">
+        <header class="section__head reveal glass-surface section__head--panel">
+          <p class="eyebrow">FAQ</p>
+          <h2>Perguntas frequentes</h2>
+        </header>
+        <div class="faq-list reveal">
+          <details class="faq-item glass-surface" open>
+            <summary>Quanto tempo leva um orçamento?</summary>
+            <p>Em geral retornamos em até 24 horas úteis após receber medidas, fotos ou planta do ambiente.</p>
+          </details>
+          <details class="faq-item glass-surface">
+            <summary>Vocês fazem visita técnica?</summary>
+            <p>Sim. Para projetos sob medida agendamos visita para conferir vãos, níveis e interferências da obra.</p>
+          </details>
+          <details class="faq-item glass-surface">
+            <summary>Trabalham com cor e acabamento personalizados?</summary>
+            <p>Sim — branco, preto, bronze, fosco e outras opções sob consulta, além de vidros especiais.</p>
+          </details>
+          <details class="faq-item glass-surface">
+            <summary>Atendem residencial e comercial?</summary>
+            <p>Atendemos os dois: casas, apartamentos, clínicas, lojas e fachadas comerciais.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--cta" id="contato">
+      <div class="container contact-wrap reveal">
+        <div class="contact-panel glass-surface">
+          <p class="eyebrow">Contato</p>
+          <h2>Solicite seu orçamento</h2>
+          <p class="section__lead">Envie fotos do ambiente ou a planta — montamos a proposta com as linhas ideais para o seu projeto.</p>
+          <div class="contact-details">
+            <a class="contact-line" href="tel:+5595988999998">
+              <img src="assets/i-telefone.svg" alt="" width="20" height="20">
+              (95) 9 8899-9998
+            </a>
+            <a class="contact-line" href="mailto:contato@alumartes.com.br">
+              <img src="assets/i-mail.svg" alt="" width="20" height="20">
+              contato@alumartes.com.br
+            </a>
+            <p class="contact-line">
+              <img src="assets/i-endereco.svg" alt="" width="20" height="20">
+              <span>Av. Pedro Valadares Versiane, 1114<br>Canaã, Buritis - MG 38660-000</span>
+            </p>
+            <a class="contact-line" href="https://www.instagram.com/alumartes_/" target="_blank" rel="noopener">
+              <img src="assets/instagram.svg" alt="" width="20" height="20">
+              @alumartes_
+            </a>
+          </div>
+          <div class="contact-actions">
+            <a href="https://wa.me/5595988999998?text=Ol%C3%A1%2C%20quero%20solicitar%20um%20or%C3%A7amento%20AlumArtes" class="btn btn--whatsapp" target="_blank" rel="noopener">
+              <img src="assets/whatsapp.svg" alt="" class="whatsapp-icon" width="22" height="22">
+              WhatsApp
+            </a>
+            <div class="contato-redes" id="contato-redes"></div>
+          </div>
+        </div>
+        <div class="contact-visual media-frame media-frame--tall">
+          <img src="assets/new/contato-ambiente.jpg" alt="Ambiente com esquadrias AlumArtes" loading="lazy">
+          <div class="contact-visual__shine" aria-hidden="true"></div>
         </div>
       </div>
     </section>
   </main>
-  <footer>
-    &copy; 2026 AlumArtes Esquadrias & Vidros. Todos os direitos reservados.
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/logo.png" alt="AlumArtes" class="footer-logo">
+        <p>Esquadrias &amp; Vidros para ambientes modernos e funcionais.</p>
+      </div>
+      <div>
+        <h3>Navegação</h3>
+        <a href="#linhas">Linhas</a>
+        <a href="#projetos">Projetos</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="#contato">Contato</a>
+      </div>
+      <div>
+        <h3>Social</h3>
+        <a href="https://www.instagram.com/alumartes_/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://wa.me/5595988999998" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 AlumArtes Esquadrias &amp; Vidros</p>
+    </div>
   </footer>
 </body>
 </html>

@@ -1,259 +1,396 @@
-// --- Galeria de Projetos ---
-const galeriaProjetos = [
-	{
-		imagem: 'assets/projetos/sacada.png',
-		titulo: 'Projeto Residencial'
-	},
-	{
-		imagem: 'assets/projetos/predio.png',
-		titulo: 'Fachada Comercial'
-	},
-	{
-		imagem: 'assets/projetos/varanda.png',
-		titulo: 'Fechamento de Sacada'
-	},
-	{
-		imagem: 'assets/projetos/cabana.png',
-		titulo: 'Projeto Natureza'
-	},
-	{
-		imagem: 'assets/projetos/bancada.png',
-		titulo: 'Bancada feita com painel ACM'
-	},
-	{
-		imagem: 'assets/projetos/entrada.png',
-		titulo: 'Painel ACM com Porta Pivotante para Entrada'
-	},
-	{
-		imagem: 'assets/projetos/garagem.png',
-		titulo: 'Vidraçaria para Garagem'
-	},
-	{
-		imagem: 'assets/projetos/janelas.png',
-		titulo: 'Painel de Vidro com Janelas'
-	},
-	{
-		imagem: 'assets/projetos/porta_pivotante.png',
-		titulo: 'Porta de Alumínio'
-	},
-	{
-		imagem: 'assets/projetos/portal.png',
-		titulo: 'Portal de Entrada'
-	},
-	{
-		imagem: 'assets/projetos/portas.png',
-		titulo: 'Painel ACM com Portas de Correr'
-	},
-	{
-		imagem: 'assets/projetos/painel.png',
-		titulo: 'Painel de Vidro'
-	}
-	// Adicione mais projetos conforme necessário
-];
+(() => {
+  const galeriaProjetos = [
+    {
+      imagem: "assets/new/proj-residencial.jpg",
+      titulo: "Residencial com pele de vidro",
+      tag: "Residencial",
+    },
+    {
+      imagem: "assets/new/brand-correr.jpg",
+      titulo: "Portas de correr para área gourmet",
+      tag: "Portas",
+    },
+    {
+      imagem: "assets/new/proj-sacada.jpg",
+      titulo: "Integração interna e externa",
+      tag: "Fechamento",
+    },
+    {
+      imagem: "assets/new/brand-guarda-corpo.jpg",
+      titulo: "Guarda-corpo em vidro temperado",
+      tag: "Guarda-corpo",
+    },
+    {
+      imagem: "assets/new/brand-ripado.jpg",
+      titulo: "Ripado com textura arquitetônica",
+      tag: "Ripados",
+    },
+    {
+      imagem: "assets/new/proj-noite.jpg",
+      titulo: "Fachada iluminada ao entardecer",
+      tag: "Fachada",
+    },
+  ];
 
-function renderGaleriaProjetos() {
-	const container = document.getElementById('galeria-projetos');
-	if (!container) return;
-	container.innerHTML = '';
-	const grid = document.createElement('div');
-	grid.className = 'galeria-grid';
-	galeriaProjetos.forEach(proj => {
-		const card = document.createElement('div');
-		card.className = 'galeria-card';
-		card.innerHTML = `
-			<img src="${proj.imagem}" alt="${proj.titulo}">
-			<h3>${proj.titulo}</h3>
-		`;
-		grid.appendChild(card);
-	});
-	container.appendChild(grid);
-}
+  const produtosCatalogo = [
+    {
+      tipo: "janela",
+      titulo: "Janela de Correr Slim",
+      descricao: "Duas folhas em alumínio com perfil fino e vidro temperado — máxima entrada de luz.",
+      codigo: "JAN-4842",
+      imagem: "assets/new/catalogo/fix-janela-correr-2.jpg",
+      tag: "Residencial",
+    },
+    {
+      tipo: "janela",
+      titulo: "Janela Maxim-ar",
+      descricao: "Abertura superior para ventilação controlada sem abrir o vão total.",
+      codigo: "JAN-1573",
+      imagem: "assets/new/catalogo/cat-janela-maxim.jpg",
+      tag: "Ventilação",
+    },
+    {
+      tipo: "janela",
+      titulo: "Janela de Correr 4 Folhas",
+      descricao: "Sistema de correr para vãos largos, com quatro folhas e roldanas de alta performance.",
+      codigo: "JAN-4901",
+      imagem: "assets/new/catalogo/fix-janela-4folhas-correr.jpg",
+      tag: "Vão amplo",
+    },
+    {
+      tipo: "janela",
+      titulo: "Janela Maxim-ar Plus",
+      descricao: "Versão reforçada com braços laterais, vedação aprimorada e vidro temperado.",
+      codigo: "JAN-1620",
+      imagem: "assets/jan2.png",
+      tag: "Alto desempenho",
+    },
+    {
+      tipo: "janela",
+      titulo: "Janela Fixo + Maxim-ar",
+      descricao: "Composição mista: painel fixo e folha maxim-ar para luz e ventilação.",
+      codigo: "JAN-2108",
+      imagem: "assets/new/catalogo/fix-janela-fixo-maxim.jpg",
+      tag: "Composição",
+    },
+    {
+      tipo: "porta",
+      titulo: "Porta de Correr Panorâmica",
+      descricao: "Vãos amplos com deslizamento suave — ideal para salas e áreas gourmet.",
+      codigo: "POR-2368",
+      imagem: "assets/por1.png",
+      tag: "Área social",
+    },
+    {
+      tipo: "porta",
+      titulo: "Porta Pivotante Premium",
+      descricao: "Entrada com eixo pivotante, presença arquitetônica e acabamento fosco.",
+      codigo: "POR-5211",
+      imagem: "assets/por2.png",
+      tag: "Entrada",
+    },
+    {
+      tipo: "porta",
+      titulo: "Porta de Abrir com Vidro",
+      descricao: "Folha de abrir em alumínio com vidro temperado e fechadura multiponto.",
+      codigo: "POR-3180",
+      imagem: "assets/new/catalogo/fix-porta-abrir.jpg",
+      tag: "Acesso",
+    },
+    {
+      tipo: "porta",
+      titulo: "Porta Balcão de Correr",
+      descricao: "Integra sala e área externa com trilho e perfil reforçado.",
+      codigo: "POR-2744",
+      imagem: "assets/new/catalogo/fix-porta-balcao.jpg",
+      tag: "Integração",
+    },
+    {
+      tipo: "porta",
+      titulo: "Porta de Entrada Linha Bold",
+      descricao: "Visual marcante com alumínio e painel de vidro vertical na lateral.",
+      codigo: "POR-5502",
+      imagem: "assets/new/catalogo/fix-porta-entrada.jpg",
+      tag: "Fachada",
+    },
+    {
+      tipo: "persiana",
+      titulo: "Persiana Horizontal Alumínio",
+      descricao: "Controle preciso de luz e privacidade com lâminas em alumínio.",
+      codigo: "PER-1102",
+      imagem: "assets/new/catalogo/cat-persiana.jpg",
+      tag: "Privacidade",
+    },
+    {
+      tipo: "persiana",
+      titulo: "Persiana Rolô Blackout",
+      descricao: "Proteção solar e escurecimento para dormitórios e home office.",
+      codigo: "PER-1288",
+      imagem: "assets/new/catalogo/fix-persiana-rolo.jpg",
+      tag: "Blackout",
+    },
+    {
+      tipo: "guarda",
+      titulo: "Guarda-corpo Glass Line",
+      descricao: "Vidro temperado com perfil discreto para sacadas e terraços.",
+      codigo: "GC-9040",
+      imagem: "assets/new/catalogo/cat-guarda-corpo.jpg",
+      tag: "Sacada",
+    },
+    {
+      tipo: "guarda",
+      titulo: "Guarda-corpo para Escada",
+      descricao: "Proteção transparente em mezaninos e escadas com corrimão em inox.",
+      codigo: "GC-9185",
+      imagem: "assets/new/catalogo/fix-guarda-escada.jpg",
+      tag: "Mezanino",
+    },
+    {
+      tipo: "box",
+      titulo: "Box de Canto Temperado",
+      descricao: "Box em vidro temperado 8 mm com ferragens de alta qualidade.",
+      codigo: "BOX-6011",
+      imagem: "assets/new/catalogo/cat-box-banho.jpg",
+      tag: "Banheiro",
+    },
+    {
+      tipo: "box",
+      titulo: "Box Frontal com Porta de Abrir",
+      descricao: "Modelo frontal limpo, com vedação e abertura suave.",
+      codigo: "BOX-6140",
+      imagem: "assets/new/catalogo/fix-box-frontal.jpg",
+      tag: "Banheiro",
+    },
+    {
+      tipo: "ripado",
+      titulo: "Ripado Arquitetônico Interno",
+      descricao: "Painéis ripados para paredes e cabeceiras com leitura contemporânea.",
+      codigo: "RIP-3310",
+      imagem: "assets/new/catalogo/cat-ripado.jpg",
+      tag: "Interior",
+    },
+    {
+      tipo: "ripado",
+      titulo: "Ripado para Fachada",
+      descricao: "Revestimento ripado externo em alumínio — textura e proteção solar.",
+      codigo: "RIP-3455",
+      imagem: "assets/new/catalogo/fix-ripado-fachada.jpg",
+      tag: "Fachada",
+    },
+    {
+      tipo: "espelho",
+      titulo: "Espelho sob Medida",
+      descricao: "Espelhos lapidados ou com moldura em alumínio para salas e banheiros.",
+      codigo: "ESP-2201",
+      imagem: "assets/new/catalogo/cat-espelho.jpg",
+      tag: "Acabamento",
+    },
+    {
+      tipo: "sistema",
+      titulo: "Fechamento de Sacada",
+      descricao: "Sistema deslizante em alumínio e vidro que amplia o uso da sacada o ano todo.",
+      codigo: "SAC-7803",
+      imagem: "assets/new/catalogo/fix-fechamento-sacada.jpg",
+      tag: "Sacada",
+    },
+    {
+      tipo: "sistema",
+      titulo: "Fachada em Vidro",
+      descricao: "Frente comercial com painéis de vidro e montantes em alumínio.",
+      codigo: "FAC-8022",
+      imagem: "assets/new/catalogo/fix-fachada-vidro.jpg",
+      tag: "Comercial",
+    },
+  ];
 
-if (window.location.pathname.includes('galeria.html')) {
-	document.addEventListener('DOMContentLoaded', renderGaleriaProjetos);
-}
-// Script para menu suspenso e interações
-// (Expansível para funcionalidades extras)
+  const redesSociais = [
+    { nome: "Instagram", url: "https://www.instagram.com/alumartes_/", icon: "assets/instagram.svg" },
+    { nome: "Facebook", url: "https://facebook.com/alumartes", icon: "assets/facebook.svg" },
+    { nome: "LinkedIn", url: "https://linkedin.com/company/alumartes", icon: "assets/linkedin.svg" },
+  ];
 
-// --- Catálogo de Produtos (xadrez) ---
-const produtosCatalogo = [
-	{
-		tipo: 'janela',
-		titulo: 'Janela de Correr',
-		descricao: 'Janela de correr de alumínio com design moderno e durável.',
-		codigo: 'jan4842',
-		imagem: 'assets/produtos/janela_correr.png'
-	},
-	{
-		tipo: 'porta',
-		titulo: 'Porta de Correr',
-		descricao: 'Elegante porta de correr ideal para espaços amplos.',
-		codigo: 'por2368',
-		imagem: 'assets/produtos/porta_correr.png'
-	},
-	{
-		tipo: 'painel',
-		titulo: 'Painel de Vidro Fixo Incolor',
-		descricao: 'Painel fixo para fechamento de ambientes com visual clean e iluminação natural.',
-		codigo: 'pnl1103',
-		imagem: 'assets/produtos/painel_fixo.png'
-	},
-	{
-		tipo: 'janela',
-		titulo: 'Janela Integrada com Persiana',
-		descricao: 'Modelo com persiana embutida para controle de luz e maior privacidade.',
-		codigo: 'jan5916',
-		imagem: 'assets/produtos/janela_persiana.png'
-	},
-	{
-		tipo: 'porta',
-		titulo: 'Porta de Giro Lisa',
-		descricao: 'Porta de giro com acabamento liso, ideal para entradas internas e externas.',
-		codigo: 'por6734',
-		imagem: 'assets/produtos/porta_giro_lisa.png'
-	},
-	{
-		tipo: 'painel',
-		titulo: 'Painel de Vidro Laminado Fumê',
-		descricao: 'Painel laminado com tonalidade fumê para mais conforto térmico e sofisticação.',
-		codigo: 'pnl3297',
-		imagem: 'assets/produtos/painel_fume.png'
-	},
-	{
-		tipo: 'janela',
-		titulo: 'Janela Maxim-ar',
-		descricao: 'Janela maxim-ar de alumínio, com abertura superior, proporcionando ventilação excelente.',
-		codigo: 'jan1573',
-		imagem: 'assets/produtos/janela_maxim.png'
-	},
-	{
-		tipo: 'porta',
-		titulo: 'Porta Pivotante',
-		descricao: 'Porta pivotante sofisticada e resistente, com ótimo isolamento e design moderno.',
-		codigo: 'por5211',
-		imagem: 'assets/produtos/porta_pivotante.png'
-	},
-	{
-		tipo: 'painel',
-		titulo: 'Painel Temperado para Box',
-		descricao: 'Painel em vidro temperado para box de banheiro com segurança e fácil limpeza.',
-		codigo: 'pnl5562',
-		imagem: 'assets/produtos/painel_box.png'
-	},
-	{
-		tipo: 'janela',
-		titulo: 'Janela Basculante',
-		descricao: 'Janela basculante prática para cozinhas, banheiros e áreas de serviço.',
-		codigo: 'jan2485',
-		imagem: 'assets/produtos/janela_basculante.png'
-	},
-	{
-		tipo: 'porta',
-		titulo: 'Porta Balcão 2 Folhas',
-		descricao: 'Porta balcão com ampla abertura e excelente passagem de luz para varandas.',
-		codigo: 'por8840',
-		imagem: 'assets/produtos/porta_balcao2.png'
-	},
-	{
-		tipo: 'painel',
-		titulo: 'Painel Pele de Vidro',
-		descricao: 'Composição de painéis para fachadas modernas com estética elegante.',
-		codigo: 'pnl7804',
-		imagem: 'assets/produtos/painel_pele.png'
-	},
-	{
-		tipo: 'janela',
-		titulo: 'Janela Veneziana de Correr',
-		descricao: 'Janela com veneziana para ventilação contínua e controle de luminosidade.',
-		codigo: 'jan7021',
-		imagem: 'assets/produtos/janela_veneziana_correr.png'
-	},
-	{
-		tipo: 'porta',
-		titulo: 'Porta de Correr 3 Folhas',
-		descricao: 'Solução robusta para vãos largos, com trilhos suaves e visual contemporâneo.',
-		codigo: 'por9456',
-		imagem: 'assets/produtos/porta_correr3.png'
-	},
-	{
-		tipo: 'painel',
-		titulo: 'Painel Maxim-ar com Vidro Fumê',
-		descricao: 'Painel para fachadas com visual elegante e espelhado com iluminação natural.',
-		codigo: 'pnl7489',
-		imagem: 'assets/produtos/painel_maxim.png'
-	},
-	// Adicione mais produtos conforme necessário
-];
+  function renderGaleria() {
+    const container = document.getElementById("galeria-projetos");
+    if (!container) return;
 
-function renderCatalogoXadrez() {
-	const container = document.getElementById('catalogo-produtos');
-	if (!container) return;
-	// Efeito xadrez: dois pares (imagem esquerda), dois ímpares (imagem direita), repetindo
-	container.innerHTML = '';
-	const grid = document.createElement('div');
-	grid.className = 'catalogo-xadrez-grid';
-	let blocoTipo = 0; // 0: par (img esquerda), 1: ímpar (img direita)
-	let blocoCount = 0;
-	produtosCatalogo.forEach((item, idx) => {
-		const bloco = document.createElement('div');
-		bloco.className = 'catalogo-xadrez-item';
-		const img = `<img src="${item.imagem}" alt="${item.titulo}" class="catalogo-xadrez-img">`;
-		const info = `<div class="catalogo-xadrez-info">
-			<h3>${item.titulo}</h3>
-			<p>${item.descricao}</p>
-			<span class="catalogo-codigo">COD.: ${item.codigo}</span>
-		</div>`;
-		bloco.innerHTML = (blocoTipo === 0) ? (img + info) : (info + img);
-		grid.appendChild(bloco);
-		blocoCount++;
-		if (blocoCount === 2) {
-			blocoTipo = blocoTipo === 0 ? 1 : 0;
-			blocoCount = 0;
-		}
-	});
-	container.appendChild(grid);
-}
+    container.innerHTML = galeriaProjetos
+      .map(
+        (proj) => `
+      <article class="project-card reveal">
+        <img src="${proj.imagem}" alt="${proj.titulo}" loading="lazy">
+        <div class="project-card__caption">
+          <span class="project-card__tag">${proj.tag}</span>
+          <div>${proj.titulo}</div>
+        </div>
+      </article>`
+      )
+      .join("");
+  }
 
-// Executa apenas na página de catálogo
-if (window.location.pathname.includes('catalogo.html')) {
-	document.addEventListener('DOMContentLoaded', renderCatalogoXadrez);
-}
+  function renderCatalogo() {
+    const container = document.getElementById("catalogo-produtos");
+    if (!container) return;
 
-// --- Redes sociais na página de contato ---
-const redesSociais = [
-	{
-		nome: 'Instagram',
-		url: 'https://www.instagram.com/alumartes_?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==/',
-		icon: 'assets/instagram.svg'
-	},
-	{
-		nome: 'Facebook',
-		url: 'https://facebook.com/alumartes_',
-		icon: 'assets/facebook.svg'
-	},
-	//{
-	//	nome: 'LinkedIn',
-	//	url: 'https://linkedin.com/company/alumartes_',
-	//	icon: 'assets/linkedin.svg'
-	//}
-	//{
-	//	nome: 'Youtube',
-	//	url: 'https://youtube.com/alumartes_',
-	//	icon: 'assets/youtube.svg'
-	//}
-	// Adicione mais redes se quiser
-];
+    container.innerHTML = produtosCatalogo
+      .map(
+        (item) => `
+      <article class="catalogo-card reveal" data-tipo="${item.tipo}">
+        <div class="catalogo-card__media">
+          <img src="${item.imagem}" alt="${item.titulo}" loading="lazy">
+        </div>
+        <div class="catalogo-card__info">
+          <h3>${item.titulo}</h3>
+          <p>${item.descricao}</p>
+          <div class="catalogo-meta">
+            <span class="catalogo-codigo">COD. ${item.codigo}</span>
+            <span class="catalogo-tag">${item.tag}</span>
+          </div>
+          <a class="catalogo-card__cta" href="https://wa.me/5595988999998?text=${encodeURIComponent(
+            `Olá! Quero orçar o produto ${item.titulo} (${item.codigo}).`
+          )}" target="_blank" rel="noopener">Orçar no WhatsApp →</a>
+        </div>
+      </article>`
+      )
+      .join("");
+  }
 
-function renderRedesContato() {
-	const redesDiv = document.getElementById('contato-redes');
-	if (!redesDiv) return;
-	redesDiv.innerHTML = redesSociais.map(r =>
-		`<a href="${r.url}" target="_blank" rel="noopener" title="${r.nome}">
-			<img src="${r.icon}" alt="${r.nome}">
-		</a>`
-	).join('');
-}
+  function setupCatalogFilters() {
+    const buttons = document.querySelectorAll(".filter-btn");
+    const cards = () => document.querySelectorAll(".catalogo-card");
+    if (!buttons.length) return;
 
-if (window.location.pathname.includes('contato.html')) {
-	document.addEventListener('DOMContentLoaded', renderRedesContato);
-}
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        const filter = btn.getAttribute("data-filter");
+        cards().forEach((card) => {
+          const tipo = card.getAttribute("data-tipo");
+          const show = filter === "todos" || tipo === filter;
+          card.classList.toggle("is-hidden", !show);
+        });
+      });
+    });
+  }
+
+  function renderRedes() {
+    const redesDiv = document.getElementById("contato-redes");
+    if (!redesDiv) return;
+
+    redesDiv.innerHTML = redesSociais
+      .map(
+        (r) => `
+      <a href="${r.url}" target="_blank" rel="noopener" title="${r.nome}" aria-label="${r.nome}">
+        <img src="${r.icon}" alt="">
+      </a>`
+      )
+      .join("");
+  }
+
+  function setupReveal() {
+    const items = document.querySelectorAll(".reveal");
+    if (!items.length) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      items.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -5% 0px" }
+    );
+
+    items.forEach((el) => observer.observe(el));
+  }
+
+  function setupPointerLight() {
+    const panels = document.querySelectorAll(
+      ".catalogo-card, .contact-panel, .quote-card, .stat-card, .process-step"
+    );
+    panels.forEach((panel) => {
+      panel.addEventListener("pointermove", (event) => {
+        const rect = panel.getBoundingClientRect();
+        const x = ((event.clientX - rect.left) / rect.width) * 100;
+        const y = ((event.clientY - rect.top) / rect.height) * 100;
+        panel.style.setProperty("--mx", `${x}%`);
+        panel.style.setProperty("--my", `${y}%`);
+      });
+    });
+  }
+
+  function setupBgContinuum() {
+    const root = document.querySelector("[data-bg-continuum]");
+    if (!root) return;
+
+    const layers = [...root.querySelectorAll(".bg-continuum__layer")];
+    if (!layers.length) return;
+
+    layers.forEach((layer) => {
+      const src = layer.getAttribute("data-bg-src");
+      if (!src) return;
+      layer.style.backgroundImage = `url("${src}")`;
+      const preload = new Image();
+      preload.src = src;
+    });
+
+    let ticking = false;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const update = () => {
+      ticking = false;
+      const max = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+      const progress = Math.min(Math.max(window.scrollY / max, 0), 1);
+      const segments = Math.max(layers.length - 1, 1);
+      const raw = progress * segments;
+      const from = Math.floor(raw);
+      const to = Math.min(from + 1, layers.length - 1);
+      const t = raw - from;
+
+      layers.forEach((layer, i) => {
+        let opacity = 0;
+        if (i === from) opacity = 1 - t;
+        if (i === to) opacity = t;
+        if (from === to && i === from) opacity = 1;
+
+        if (reduceMotion) {
+          layer.style.opacity = i === Math.round(raw) ? "1" : "0";
+          layer.style.transform = "none";
+          return;
+        }
+
+        layer.style.opacity = String(opacity);
+        const driftY = (i - raw) * 1.6;
+        const scale = 1.04 + Math.abs(i - raw) * 0.012;
+        layer.style.transform = `scale(${scale}) translate3d(0, ${driftY}%, 0)`;
+        layer.classList.toggle("is-active", opacity > 0.45);
+      });
+    };
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    update();
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    renderGaleria();
+    renderCatalogo();
+    setupCatalogFilters();
+    renderRedes();
+    setupReveal();
+    setupPointerLight();
+    setupBgContinuum();
+  });
+})();
