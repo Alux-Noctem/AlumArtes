@@ -245,7 +245,7 @@
             <span class="catalogo-codigo">COD. ${item.codigo}</span>
             <span class="catalogo-tag">${item.tag}</span>
           </div>
-          <a class="catalogo-card__cta" href="https://wa.me/5595988999998?text=${encodeURIComponent(
+          <a class="catalogo-card__cta" href="https://wa.me/5538998803704?text=${encodeURIComponent(
             `Olá! Quero orçar o produto ${item.titulo} (${item.codigo}).`
           )}" target="_blank" rel="noopener">Orçar no WhatsApp →</a>
         </div>
